@@ -10,5 +10,6 @@ This repository contains observability examples for an agents course, using Lang
 - Explain in markdown cells what students should look for in the LangSmith UI after each run (the trace tree, each node, the LLM inputs and outputs, tool calls, latency and token counts).
 - In every notebook, draw the graph right after building it, as a Mermaid diagram: `display(Image(graph.get_graph().draw_mermaid_png()))`, with a short markdown cell before it. It is rendered by mermaid.ink, so it needs internet access.
 - If a notebook uses Gradio, launch it with `demo.launch(share=False)`. In Colab, Gradio's default public share link (gradio.live) can make the launch cell hang forever without showing the app; `share=False` shows it through Colab's own connection.
+- Keep a prompt for each notebook in `prompts/<notebook-name>.txt`, in step with the notebook: when the notebook changes, update its prompt.
 - Keep `README.md` listing every notebook with an "Open in Colab" link of the form `https://colab.research.google.com/github/ronihorowitz/langgraph-observability/blob/main/<notebook>.ipynb`.
 - Always commit completed code changes and push them to the remote GitHub repository (`origin`, branch `main`), so Colab picks up the latest version.

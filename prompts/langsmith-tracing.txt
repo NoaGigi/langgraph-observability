@@ -1,0 +1,20 @@
+Write a short notebook for students, as a Google Colab notebook, that teaches the basics of tracing a LangGraph agent with LangSmith. Only tracing basics: no @traceable, feedback, datasets or evaluation.
+- Install langgraph, langchain, langchain-openai and langsmith.
+- Read OPENAI_API_KEY and LANGSMITH_API_KEY from Colab secrets with google.colab.userdata and set them in os.environ. Turn tracing on with LANGSMITH_TRACING="true" and LANGSMITH_PROJECT="langgraph-observability". Explain that tracing needs no change to the agent's code, mention LANGSMITH_ENDPOINT for EU accounts, and warn that traces contain everything the agent sees.
+- A travel agent with three tools that use small made-up tables (no other API keys): get_weather(city), get_attractions(city) and convert_currency(amount, from_currency, to_currency) with fixed demo rates for USD, EUR, GBP, ILS and JPY. Cities: Tel Aviv, Paris, London, New York, Tokyo.
+- get_weather sleeps 2 seconds (a pretend slow API) and raises a ValueError for an unknown city, so the traces show latency and an error.
+- Model: init_chat_model("openai:gpt-6-luna").bind_tools(tools).
+- State: messages with the add_messages reducer.
+- Nodes: chatbot (calls the model with a system message plus state["messages"] and returns only the reply) and tools (ToolNode(tools, handle_tool_errors=True)).
+- Graph: START -> chatbot, tools_condition from chatbot, tools -> chatbot. Compile with InMemorySaver.
+- System message: a friendly travel assistant that uses the tools for weather, attractions and currency, never guesses them, and keeps answers short.
+- Draw the graph with Mermaid: display(Image(graph.get_graph().draw_mermaid_png())).
+- A helper ask(question, thread_id="trip-1") that invokes the graph and pretty-prints the messages of this turn only.
+- Runs, each followed by a markdown cell saying what to look for in LangSmith (Tracing -> project -> newest run named LangGraph):
+  1. "I'm flying to Tokyo tomorrow with 500 euros. What's the weather there, and how many yen is that?": the trace tree following the graph, the model's input (system message, question, tool descriptions) and its tool-call output, each tool's input and output, latency (the slow get_weather; parallel tools take as long as the slower one), tokens and cost.
+  2. "Nice! What should I see there?": the model call's input holds the whole conversation; runs with the same thread_id are grouped in the Threads tab.
+  3. "Change of plans: I'm going to Atlantis instead. What's the weather like there?": the get_weather run is marked as an error, and the model reads the error and answers.
+- A "Try it yourself" section with ideas (a question with no tools, a question using all three tools, a new thread_id) and a cell asking "What language do they speak in Japan?".
+- End with how to turn tracing off (LANGSMITH_TRACING="false") and links to the LangSmith docs.
+- Start the notebook with an "Open in Colab" badge linking to langsmith-tracing.ipynb in the GitHub repo ronihorowitz/langgraph-observability.
+- Explain each part in short markdown cells. Keep notebook outputs cleared.
