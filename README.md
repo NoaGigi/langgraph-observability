@@ -13,4 +13,4 @@ Add these secrets in Colab (the key icon in the left sidebar) and give the noteb
 
 | Notebook | What it shows | |
 |---|---|---|
-| [langsmith-tracing.ipynb](langsmith-tracing.ipynb) | Turn on LangSmith tracing for a small LangGraph travel agent with tools, then read its traces: the trace tree, model inputs and outputs, tool calls, latency, tokens, threads and a failed tool call. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ronihorowitz/langgraph-observability/blob/main/langsmith-tracing.ipynb) |
+| [langsmith-tracing.ipynb](langsmith-tracing.ipynb) | Turn on LangSmith tracing for a small LangGraph travel agent with tools, then read its traces: the trace tree, model inputs and outputs, tool calls, latency, tokens, threads and a failed tool call. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NoaGigi/langgraph-observability/blob/main/langsmith-tracing.ipynb) |
